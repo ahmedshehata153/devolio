@@ -1,0 +1,392 @@
+/* * global rules */
+:root {
+  --animation-letter: 17.6033333333px;
+  --main-color: #0d6efd;
+  --hover-color: #adcefe;
+}
+ul {
+  list-style: none;
+}
+.bg-maincolor {
+  background-color: #0d6efd;
+}
+.bg-othercolor {
+  background-color: #f5f5f5;
+}
+.text-main {
+  color: #0d6efd;
+}
+::selection {
+  background-color: #0a62e7;
+  color: #ffffff;
+}
+.title p::after {
+  content: "";
+  display: block;
+  height: 5px;
+  background-color: var(--main-color);
+  width: 30%;
+  border-radius: 3px;
+  position: absolute;
+  left: 50%;
+  bottom: 0px;
+  transform: translate(-50%);
+  transition: width 350ms, tr;
+}
+.title:hover p::after {
+  width: 80%;
+}
+/* * navbar */
+.text-white {
+  color: white;
+}
+a.nav-link:hover {
+  color: rgba(255, 255, 255, 0.699) !important;
+}
+a.nav-link {
+  padding-inline: 0px !important;
+  margin-inline: 15px;
+  transition: color 350ms;
+}
+a.nav-link::before {
+  content: "";
+  display: block;
+  height: 1.5px;
+  width: 0px;
+  background-color: white;
+  position: absolute;
+  left: 0px;
+  bottom: 0px;
+  transition: width 350ms;
+}
+a.nav-link.active::before {
+  width: 100%;
+}
+a.nav-link.active {
+  color: white !important;
+}
+/* home */
+.head {
+  background: linear-gradient(
+      to left,
+      rgba(0, 0, 0, 0.384) 0% 50%,
+      rgb(0, 0, 0, 0.384) 50% 100%
+    ),
+    url("../images/hero-bg.jpg") center / cover fixed;
+}
+.head .container span:nth-of-type(1) {
+  animation: developer 10s infinite;
+}
+.head .container span:nth-of-type(2) {
+  animation: freelancer 10s infinite;
+}
+.head .container span:nth-of-type(3) {
+  animation: photographer 10s infinite;
+}
+.head .container span:nth-of-type(4) {
+  width: 3px;
+  height: 33px;
+  background-color: white;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-65%);
+}
+
+@keyframes developer {
+  0%,
+  33.33%,
+  100% {
+    width: 0px;
+  }
+  10%,
+  25% {
+    width: calc(9 * var(--animation-letter));
+  }
+}
+@keyframes freelancer {
+  0%,
+  33.33%,
+  66.66%,
+  100% {
+    width: 0px;
+  }
+
+  49%,
+  60% {
+    width: calc(10 * var(--animation-letter));
+  }
+}
+@keyframes photographer {
+  50%,
+  66.66%,
+  100%,
+  0% {
+    width: 0px;
+  }
+
+  83.3%,
+  90% {
+    width: calc(12 * var(--animation-letter));
+  }
+}
+/** about */
+.h-30px {
+  height: 15px;
+}
+.w-130 {
+  width: 130px;
+}
+.about .container div div:nth-child(2) h2::after {
+  content: "";
+  display: block;
+  width: 110px;
+  height: 3px;
+  position: absolute;
+  left: 0px;
+  bottom: 0px;
+  background-color: var(--main-color);
+}
+/* service */
+.w-120 {
+  width: 120px;
+}
+.h-120 {
+  height: 120px;
+}
+.service .container .all-cards .card {
+  transition: transform 350ms;
+}
+.service .container .all-cards .card:hover {
+  transform: scale(1.05);
+}
+.service .container .all-cards .card span {
+  border: 10px var(--main-color) solid;
+  background-color: #ffffff;
+  transition: background-color 350ms, border 350ms;
+}
+.service .container .all-cards .card:hover span {
+  border: 10px var(--hover-color) solid;
+  background-color: var(--main-color);
+}
+.service .container .all-cards .card span i {
+  color: #000000;
+  transition: color 350ms;
+}
+.service .container .all-cards .card:hover span i {
+  color: #ffffff;
+  transition: color 350ms;
+}
+/* * rank */
+.rank {
+  background: linear-gradient(to left, #0d6dfd96 0% 99%, #0d6dfd96 99% 100%),
+    url("../images/counters-bg.jpg") no-repeat center / cover fixed;
+}
+.border-special {
+  border: 10px solid #ffffff88;
+}
+.w-90 {
+  width: 90px;
+}
+.h-90 {
+  height: 90px;
+}
+/* * portfolio */
+.portfolio {
+  background-color: rgba(128, 128, 128, 0.068);
+}
+.inner div.content ul li:nth-of-type(2) {
+  height: 52px;
+  width: 52px;
+  border: var(--main-color) 3px solid;
+  border-radius: 50%;
+}
+.portfolio div.row div.inner img {
+  transition: scale 350ms;
+}
+.portfolio div.row div.inner:hover img {
+  scale: 1.1;
+}
+/* * carousel */
+.carousel {
+  height: 100vh;
+  background: linear-gradient(to left, #0d6dfd8c 0% 50%, #0d6dfd8c 50% 100%),
+    url("../images/overlay-bg.jpg") no-repeat center / cover fixed;
+}
+.carousel-inner div.carousel-item {
+  padding-block: 170px;
+}
+.carousel-inner div.carousel-item div.photo {
+  width: 150px;
+  height: 150px;
+  margin: 0px auto;
+}
+/* * blog */
+.blog {
+  background-color: rgba(128, 128, 128, 0.068);
+}
+.blog div.row div div.inner div.text p {
+  font-size: 15.2px;
+}
+.blog div.row div:nth-child(1) div.inner div.text::before {
+  content: "travel";
+  display: block;
+  color: white;
+  background-color: var(--main-color);
+  width: fit-content;
+  border-radius: 3px;
+  padding-inline: 10px;
+  padding-block: 3px;
+  text-transform: capitalize;
+  font-size: 26x;
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translate(-50%);
+}
+.blog div.row div:nth-child(2) div.inner div.text::before {
+  content: "healthy";
+  display: block;
+  color: white;
+  background-color: var(--main-color);
+  width: fit-content;
+  border-radius: 3px;
+  padding-inline: 10px;
+  padding-block: 3px;
+  text-transform: capitalize;
+  font-size: 26x;
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translate(-50%);
+}
+.blog div.row div:nth-child(3) div.inner div.text::before {
+  content: "software";
+  display: block;
+  color: white;
+  background-color: var(--main-color);
+  width: fit-content;
+  border-radius: 3px;
+  padding-inline: 10px;
+  padding-block: 3px;
+  text-transform: capitalize;
+  font-size: 26x;
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translate(-50%);
+}
+
+.blog div.row div div.inner div.text h3 {
+  cursor: pointer;
+  transition: color var(--main-transition-duration);
+}
+.blog div.row div div.inner div.text h3:hover {
+  color: var(--main-color);
+}
+.blog div.row div div.inner div.tail ul li:nth-child(1) div {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+/* * contact */
+.contact form div h2 {
+  width: fit-content;
+}
+.contact form div h2::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 4px;
+  background-color: var(--main-color);
+  position: absolute;
+  bottom: -8px;
+}
+/* *contact */
+.contact {
+  background: linear-gradient(to left, #0d6dfd8c 0% 50%, #0d6dfd8c 50% 100%),
+    url("../images/overlay-bg.jpg") no-repeat center / cover fixed;
+}
+.contact form div:nth-of-type(1) div.form input {
+  height: 50px;
+  border-radius: 5px;
+  padding-left: 15px;
+  border: rgba(128, 128, 128, 0.219) 2px solid;
+  margin-block: 5px;
+  outline: none;
+  transition: border-color 350ms;
+}
+.contact form div:nth-of-type(1) div.form textarea {
+  min-height: 100px;
+  max-height: 170px;
+  resize: vertical;
+  margin-block: 5px;
+  border-radius: 5px;
+  padding-left: 15px;
+  outline: none;
+  border: rgba(128, 128, 128, 0.219) 2px solid;
+  transition: border-color var(--main-transition-duration);
+}
+.contact form div:nth-of-type(1) div.form textarea:focus,
+.contact form div:nth-of-type(1) div.form input:focus {
+  border: var(--main-color) 2px solid;
+}
+
+.contact form div:nth-of-type(1) div.form button {
+  height: 51px;
+  width: 170px;
+  background-color: var(--main-color);
+  border: var(--main-color) 3px solid;
+  margin-block: 5px;
+  transition: background-color 350ms, border-color 350ms;
+}
+.contact form div:nth-of-type(1) div.form button:hover {
+  background-color: #0a62e7 !important;
+  border: #0a62e7 3px solid !important;
+}
+.contact form div:nth-of-type(2) ul:nth-of-type(2) li {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: var(--main-color) 3px solid;
+  transition: background-color 350ms, border-color 350ms;
+}
+.contact form div:nth-of-type(2) ul:nth-of-type(2) li:hover {
+  background-color: var(--main-color);
+  border: rgba(255, 255, 255, 0.712) 3px solid;
+}
+.contact form div:nth-of-type(2) ul:nth-of-type(2) li i {
+  transition: color 350ms;
+}
+.contact form div:nth-of-type(2) ul:nth-of-type(2) li:hover i {
+  color: white;
+}
+/* * footer */
+.footer {
+  min-height: 15vh;
+  font-size: 20px;
+}
+.footer .container p {
+  font-size: 1em;
+}
+@media (max-width: 575px) {
+  .footer {
+    font-size: 18px;
+  }
+}
+@media (max-width: 483px) {
+  .footer {
+    font-size: 16px;
+  }
+}
+@media (max-width: 430px) {
+  .footer {
+    font-size: 14px;
+  }
+}
+@media (max-width: 383px) {
+  .footer {
+    font-size: 12px;
+  }
+}

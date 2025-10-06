@@ -1,0 +1,6 @@
+/* home */
+@media (max-width: 450px) {
+  .head h1 {
+    font-size: 29px !important;
+  }
+}
